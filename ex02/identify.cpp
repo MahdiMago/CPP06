@@ -1,5 +1,4 @@
 #include "identify.hpp"
-#include <random>
 
 Base::~Base() {}
 
@@ -12,7 +11,7 @@ Base* Base::generate(void)
 		return (new B());
 	else
 		return (new C());
-	return nullptr;
+	return NULL;
 }
 
 void Base::identify(Base* p)
@@ -33,19 +32,19 @@ void Base::identify(Base& p)
 		std::cout << "Reference is an instance of class A" << std::endl;
 		return;
 	}
-	catch(std::bad_cast &e){}
+	catch(...){}
 	try
 	{
 		(void)dynamic_cast<B&>(p);
 		std::cout << "Reference is an instance of class B" << std::endl;
 		return;
 	}
-	catch(std::bad_cast &e) {}
+	catch(...) {}
 	try
 	{
 		(void)dynamic_cast<C&>(p);
 		std::cout << "Reference is an instance of class C" << std::endl;
 		return;
 	}
-	catch(std::bad_cast &e) { std::cout << "Unknown type." << std::endl;;}
+	catch(...) { std::cout << "Unknown type." << std::endl;;}
 }
